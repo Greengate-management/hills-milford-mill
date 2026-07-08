@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Hills at Milford Mill | Apartments & Townhomes in Baltimore, MD 21207</title>
+<meta name="description" content="The Hills at Milford Mill offers 1, 2 & 3 bedroom apartments and 3-bedroom townhomes in Baltimore, MD 21207. Next to I-695, pet-friendly, pool, fitness center, den/home office. Managed by Signature Properties.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --red:         #9D2332;
+    --red-light:   #B84557;
+    --red-pale:    #F5E8EB;
+    --dark:        #1A1A1A;
+    --dark-mid:    #2A2A2A;
+    --offwhite:    #FAFAF7;
+    --stone:       #E8E5DC;
+    --warm-gray:   #8A8A7A;
+    --body:        #3D3D30;
+    --white:       #FFFFFF;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--offwhite); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1.25rem 3rem; display: flex; align-items: center; justify-content: space-between; transition: background 0.3s ease, padding 0.3s ease; }
+  nav.scrolled { background: var(--dark); padding: 0.9rem 3rem; }
+  .nav-logo img { height: 52px; display: block; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.2s; font-weight: 500; }
+  .nav-links a:hover { color: var(--red-light); }
+  .nav-actions { display: flex; gap: 0.75rem; }
+  .btn-nav { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.55rem 1.25rem; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; border: none; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-ghost { background: transparent; color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.25); }
+  .btn-ghost:hover { border-color: var(--red-light); color: var(--red-light); }
+  .btn-red { background: var(--red); color: var(--white); }
+  .btn-red:hover { background: var(--red-light); }
+
+  /* PROMO */
+  .promo-bar { background: var(--red); padding: 0.65rem 3rem; padding-top: 4.75rem; display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .promo-amount { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--white); white-space: nowrap; }
+  .promo-text { font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.9); }
+  .promo-cta { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.8); border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 1px; text-decoration: none; white-space: nowrap; transition: color 0.2s; }
+  .promo-cta:hover { color: var(--white); }
+
+  /* HERO */
+  .hero { min-height: 100vh; position: relative; overflow: hidden; background: var(--dark); display: flex; align-items: flex-end; }
+  .hero-img { position: absolute; inset: 0; }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.5; }
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,26,0.95) 0%, rgba(26,26,26,0.3) 60%, transparent 100%); }
+  .hero-content { position: relative; z-index: 2; padding: 0 3rem 6rem; max-width: 720px; }
+  .hero-eyebrow { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red-light); margin-bottom: 1.25rem; }
+  .hero-headline { font-family: 'DM Serif Display', serif; font-size: clamp(2.8rem, 6.5vw, 5.5rem); line-height: 1.0; color: var(--white); margin-bottom: 1.25rem; }
+  .hero-headline em { font-style: italic; color: rgba(255,255,255,0.55); }
+  .hero-unique { display: inline-flex; align-items: center; gap: 0.6rem; background: rgba(157,35,50,0.3); border: 1px solid rgba(157,35,50,0.6); padding: 0.4rem 1rem; margin-bottom: 1.5rem; }
+  .hero-unique span { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red-light); font-weight: 500; }
+  .hero-sub { font-size: 0.95rem; color: rgba(255,255,255,0.5); font-weight: 300; line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary { background: var(--red); color: var(--white); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem 2rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-weight: 500; transition: background 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: var(--red-light); }
+  .btn-outline-lt { background: transparent; color: rgba(255,255,255,0.7); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 1rem 2rem; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s, color 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline-lt:hover { border-color: var(--red-light); color: var(--red-light); }
+
+  /* STATS */
+  .stats { background: var(--dark-mid); display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stat { padding: 1.75rem 1.5rem; border-right: 1px solid rgba(255,255,255,0.07); text-align: center; }
+  .stat:last-child { border-right: none; }
+  .stat-val { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: var(--red-light); line-height: 1; }
+  .stat-label { font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-top: 0.4rem; }
+
+  /* EMPLOYER */
+  .employer { background: var(--red-pale); border-top: 3px solid var(--red); padding: 2.5rem 3rem; }
+  .employer-inner { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; gap: 2.5rem; align-items: center; }
+  .emp-icon { width: 3.5rem; height: 3.5rem; background: var(--red); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .emp-icon svg { width: 20px; height: 20px; stroke: var(--white); fill: none; stroke-width: 1.5; }
+  .emp-title { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--red); margin-bottom: 0.35rem; }
+  .emp-desc { font-size: 0.82rem; color: var(--body); line-height: 1.7; }
+  .emp-pct { font-family: 'DM Serif Display', serif; font-size: 3rem; color: var(--red); line-height: 1; text-align: center; flex-shrink: 0; }
+  .emp-pct span { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm-gray); display: block; margin-top: 0.2rem; font-family: 'DM Sans', sans-serif; }
+
+  /* SHARED */
+  section { padding: 6rem 3rem; }
+  .section-label { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; }
+  .section-heading { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); line-height: 1.15; color: var(--dark); }
+  .section-body { font-size: 0.9rem; color: var(--body); line-height: 1.85; margin-top: 1.25rem; }
+  .red-rule { width: 2.5rem; height: 2px; background: var(--red); margin: 1.5rem 0; }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .about-img-lg { grid-column: 1 / -1; aspect-ratio: 16/9; overflow: hidden; }
+  .about-img-lg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about-img-sm { aspect-ratio: 1; overflow: hidden; }
+  .about-img-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .townhome-badge { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--red-pale); border: 1px solid var(--red); padding: 0.6rem 1.2rem; margin-top: 2rem; }
+  .townhome-badge svg { stroke: var(--red); fill: none; stroke-width: 1.5; width: 16px; height: 16px; flex-shrink: 0; }
+  .townhome-badge span { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); font-weight: 500; }
+  .highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .highlight-card { background: var(--offwhite); padding: 1.25rem; border-left: 3px solid var(--red); }
+  .highlight-title { font-size: 0.82rem; font-weight: 500; color: var(--dark); margin-bottom: 0.3rem; }
+  .highlight-desc { font-size: 0.78rem; color: var(--warm-gray); line-height: 1.6; }
+
+  /* AMENITIES */
+  .amenities { background: var(--offwhite); }
+  .amenities-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .amenity-section { margin-bottom: 2rem; }
+  .amenity-section-title { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--red); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--stone); }
+  .amenity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .amenity-item { font-size: 0.85rem; color: var(--body); padding: 0.6rem 0; border-bottom: 1px solid var(--stone); display: flex; align-items: center; gap: 0.6rem; }
+  .amenity-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+  .amenity-item.featured { color: var(--red); font-weight: 500; }
+  .amenity-item.featured::before { background: var(--red); width: 6px; height: 6px; }
+  .pet-card { background: var(--dark); padding: 1.5rem; margin-top: 1.5rem; }
+  .pet-title { font-family: 'DM Serif Display', serif; font-size: 1rem; color: var(--red-light); margin-bottom: 0.75rem; }
+  .pet-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .pet-lbl { font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.2rem; }
+  .pet-val { font-size: 0.88rem; color: var(--white); font-weight: 500; }
+  .amenities-right { display: flex; flex-direction: column; gap: 1rem; }
+  .amen-photo { overflow: hidden; }
+  .amen-photo img { width: 100%; display: block; object-fit: cover; }
+  .amen-photo.wide { aspect-ratio: 16/9; }
+  .amen-photo.sq { aspect-ratio: 4/3; }
+  .amen-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .amen-photo-sm { aspect-ratio: 1; overflow: hidden; }
+  .amen-photo-sm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tour-card { background: var(--dark); padding: 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .tour-link { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; text-decoration: none; padding: 0.85rem; border: 1px solid rgba(255,255,255,0.1); transition: border-color 0.2s; }
+  .tour-link:hover { border-color: var(--red-light); }
+  .tour-link-label { font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.4); text-align: center; }
+  .tour-link-type { font-family: 'DM Serif Display', serif; font-size: 0.82rem; color: var(--white); text-align: center; }
+
+  /* GALLERY */
+  .gallery { background: var(--dark); padding: 6rem 3rem; }
+  .gallery-heading { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 3vw, 2.8rem); color: var(--white); margin-bottom: 2.5rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 0.75rem; }
+  .g-item { overflow: hidden; }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+  .g-item:hover img { transform: scale(1.05); }
+  .g-item.wide { grid-column: span 2; }
+  .g-item.tall { grid-row: span 2; }
+
+  /* STB */
+  .stb { background: var(--dark-mid); padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; border-top: 1px solid rgba(255,255,255,0.05); }
+  .stb-headline { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--white); }
+  .stb-headline em { font-style: italic; color: var(--red-light); }
+  .stb-sub { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.35rem; }
+
+  /* CONTACT */
+  .contact { background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .contact-form input, .contact-form textarea { width: 100%; background: rgba(255,255,255,0.05); border: none; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0.9rem 0.5rem; font-size: 0.9rem; font-family: 'DM Sans', sans-serif; color: var(--white); outline: none; transition: border-color 0.2s; margin-bottom: 1.25rem; display: block; }
+  .contact-form input:focus, .contact-form textarea:focus { border-bottom-color: var(--red-light); }
+  .contact-form input::placeholder, .contact-form textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .contact-form textarea { resize: none; height: 100px; }
+  .ci-row { display: flex; gap: 1rem; align-items: flex-start; padding: 1.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .ci-row:first-child { padding-top: 0; }
+  .ci-row:last-child { border-bottom: none; }
+  .ci-dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; margin-top: 0.45rem; flex-shrink: 0; }
+  .ci-label { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red-light); margin-bottom: 0.3rem; }
+  .ci-val { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .ci-val a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .ci-val a:hover { color: var(--red-light); }
+
+  /* FOOTER */
+  footer { background: #0A0A0A; padding: 2.5rem 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+  .footer-logo img { height: 40px; opacity: 0.65; display: block; }
+  .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--red-light); }
+  .footer-copy { font-size: 0.67rem; color: rgba(255,255,255,0.18); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .promo-bar { padding: 0.65rem 1.5rem; padding-top: 4.5rem; flex-direction: column; gap: 0.35rem; text-align: center; }
+    section { padding: 4rem 1.5rem; }
+    .gallery { padding: 4rem 1.5rem; }
+    .stb { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+    .employer { padding: 2rem 1.5rem; }
+    .employer-inner { grid-template-columns: auto 1fr; }
+    .emp-pct { display: none; }
+    .hero-content { padding: 0 1.5rem 4rem; }
+    .stats { grid-template-columns: 1fr 1fr 1fr; }
+    .stat:nth-child(3) { border-right: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .amenities-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .about-imgs { grid-template-columns: 1fr; }
+    .about-img-lg { grid-column: auto; }
+    .highlight-grid { grid-template-columns: 1fr; }
+    .amenity-grid { grid-template-columns: 1fr; }
+    .pet-row { grid-template-columns: 1fr 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .g-item.wide, .g-item.tall { grid-column: span 1; grid-row: span 1; }
+    .amen-photo-row { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="sitenav">
+  <a href="#home" class="nav-logo">
+    <img src="logo.png" alt="The Hills at Milford Mill">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Photos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="https://thehillsatmilfordmillapts.securecafe.com/residentservices/the-hills-at-milford-mill/userlogin.aspx" target="_blank" rel="noopener" class="btn-nav btn-ghost">Resident Login</a>
+    <a href="https://thehillsatmilfordmillapts.securecafe.com/onlineleasing/thehillsatmilfordmillapts/oleapplication.aspx?stepname=floorplan" target="_blank" rel="noopener" class="btn-nav btn-red">Apply Now</a>
+  </div>
+</nav>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" role="note">
+  <span class="promo-amount">$1,000 off</span>
+  <span class="promo-text">2nd month's rent &mdash; Juneteenth Special, move in by June 19th &mdash; restrictions may apply</span>
+  <a href="https://thehillsatmilfordmillapts.securecafe.com/onlineleasing/thehillsatmilfordmillapts/oleapplication.aspx?stepname=floorplan" target="_blank" rel="noopener" class="promo-cta">Apply Now &rarr;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-img">
+    <img src="hero.jpg" alt="The Hills at Milford Mill Baltimore MD">
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-unique"><span>The Only Community with Townhomes &amp; Apartments</span></div>
+    <p class="hero-eyebrow">Baltimore, Maryland &nbsp;&middot;&nbsp; 21207 &nbsp;&middot;&nbsp; Next to I-695</p>
+    <h1 class="hero-headline">
+      The Hills at<br>
+      <em>Milford Mill</em>
+    </h1>
+    <p class="hero-sub">A peaceful, pet-friendly community offering 1, 2 &amp; 3-bedroom apartments and 3-bedroom townhomes in Baltimore, MD — with a separate den or home office in every home, right next to I-695.</p>
+    <div class="hero-ctas">
+      <a href="https://thehillsatmilfordmillapts.securecafe.com/onlineleasing/thehillsatmilfordmillapts/oleapplication.aspx?stepname=floorplan" target="_blank" rel="noopener" class="btn-primary">Check Availability</a>
+      <a href="#contact" class="btn-outline-lt">Schedule a Tour</a>
+      <a href="https://www.youtube.com/watch?v=BtKot83A8go" target="_blank" rel="noopener" class="btn-outline-lt">Virtual Tour &nearr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-val">1&ndash;3</div><div class="stat-label">Bedrooms</div></div>
+  <div class="stat"><div class="stat-val">Town&shy;homes</div><div class="stat-label">3BR Available</div></div>
+  <div class="stat"><div class="stat-val">I-695</div><div class="stat-label">Next Door</div></div>
+  <div class="stat"><div class="stat-val">6 &amp; 9</div><div class="stat-label">Month Leases</div></div>
+  <div class="stat"><div class="stat-val">5%</div><div class="stat-label">Employer Discount</div></div>
+</div>
+
+<!-- EMPLOYER -->
+<div class="employer">
+  <div class="employer-inner">
+    <div class="emp-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </div>
+    <div>
+      <div class="emp-title">Preferred Employer Program</div>
+      <div class="emp-desc">Medical professionals, police, firefighters, government employees, teachers, and military personnel are eligible for a <strong>5% concession off market rent</strong> at communities managed by Signature Properties. Terms and conditions apply.</div>
+    </div>
+    <div class="emp-pct">5%<span>Off Market Rent</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-imgs">
+      <div class="about-img-lg">
+        <img src="about-1.jpg" alt="The Hills at Milford Mill community">
+      </div>
+      <div class="about-img-sm">
+        <img src="about-2.jpg" alt="Renovated kitchen">
+      </div>
+      <div class="about-img-sm">
+        <img src="about-3.jpg" alt="Townhome exterior">
+      </div>
+    </div>
+    <div>
+      <p class="section-label">About the Community</p>
+      <h2 class="section-heading">City convenience, suburban comfort</h2>
+      <div class="red-rule"></div>
+      <p class="section-body">At The Hills at Milford Mill, the convenience of city life meets the comfort of the suburbs. Our peaceful, pet-friendly community offers 1, 2, and 3-bedroom apartments and 3-bedroom townhomes &mdash; the only Signature Properties community with both.</p>
+      <p class="section-body" style="margin-top:1rem;">We're close to a large shopping center with groceries, restaurants, and entertainment. Since we're situated next to Interstate 695, your commute to Baltimore City and the surrounding areas will be a breeze.</p>
+      <div class="townhome-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>3-Bedroom Townhomes Available &mdash; Only at Hills at Milford Mill</span>
+      </div>
+      <div class="highlight-grid">
+        <div class="highlight-card">
+          <div class="highlight-title">Den / Home Office</div>
+          <div class="highlight-desc">Every home includes a separate den or home office — perfect for remote work.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-title">Next to I-695</div>
+          <div class="highlight-desc">Unbeatable access to Baltimore City and all surrounding areas.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-title">Renovated Interiors</div>
+          <div class="highlight-desc">Updated kitchens and baths with modern finishes in select units.</div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-title">Laundry in Unit</div>
+          <div class="highlight-desc">In-unit laundry available in select apartments and townhomes.</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:2.5rem;">Schedule a Tour</a>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="amenities-layout">
+    <div>
+      <p class="section-label">What's Included</p>
+      <h2 class="section-heading">Community &amp; Apartment Amenities</h2>
+      <div class="red-rule"></div>
+      <div class="amenity-section">
+        <div class="amenity-section-title">Community</div>
+        <div class="amenity-grid">
+          <div class="amenity-item">Swimming Pool</div>
+          <div class="amenity-item">Playground</div>
+          <div class="amenity-item">Key Controlled Buildings</div>
+          <div class="amenity-item">Laundry Facilities</div>
+          <div class="amenity-item">On-Site Parking</div>
+          <div class="amenity-item">Resident Portal</div>
+          <div class="amenity-item">Online Payments</div>
+          <div class="amenity-item">Short-Term Leases</div>
+          <div class="amenity-item">Pet Friendly</div>
+          <div class="amenity-item">Spacious Floor Plans</div>
+        </div>
+      </div>
+      <div class="amenity-section">
+        <div class="amenity-section-title">Apartment &amp; Townhome</div>
+        <div class="amenity-grid">
+          <div class="amenity-item featured">Den / Home Office</div>
+          <div class="amenity-item featured">3BR Townhomes</div>
+          <div class="amenity-item">Patio / Balcony*</div>
+          <div class="amenity-item">Walk-In Closets</div>
+          <div class="amenity-item">Renovated Interiors*</div>
+          <div class="amenity-item">Laundry in Unit*</div>
+          <div class="amenity-item">Individual Climate Control*</div>
+          <div class="amenity-item">Cable Ready*</div>
+        </div>
+      </div>
+      <p style="font-size:0.72rem;color:var(--warm-gray);margin-bottom:1rem;">*Available in select units</p>
+      <div class="pet-card">
+        <div class="pet-title">Pet-Friendly Community</div>
+        <div class="pet-row">
+          <div><div class="pet-lbl">Pets Allowed</div><div class="pet-val">Cats &amp; Dogs</div></div>
+          <div><div class="pet-lbl">Deposit</div><div class="pet-val">$300.00</div></div>
+          <div><div class="pet-lbl">Monthly Rent</div><div class="pet-val">$40 / mo</div></div>
+        </div>
+        <p style="font-size:0.72rem;color:rgba(255,255,255,0.35);margin-top:0.85rem;">Breed restrictions may apply.</p>
+      </div>
+    </div>
+    <div class="amenities-right">
+      <div class="amen-photo wide">
+        <img src="gallery-16.jpg" alt="The Hills pool">
+      </div>
+      <div class="amen-photo-row">
+        <div class="amen-photo-sm"><img src="gallery-5.jpg" alt="Open living space with hardwood floors"></div>
+        <div class="amen-photo-sm"><img src="gallery-6.jpg" alt="Townhome staircase living area"></div>
+      </div>
+      <div class="tour-card">
+        <a href="https://my.matterport.com/show/?m=e2AGSzXVYwo" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">2BR 1BA Den</div>
+        </a>
+        <a href="https://my.matterport.com/show/?m=HRGGPNYnC5n" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">2BR 1.5BA</div>
+        </a>
+        <a href="https://my.matterport.com/show/?m=4cBs3md3ZUZ" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">2BR Dining</div>
+        </a>
+        <a href="https://my.matterport.com/show/?m=e6E3SvRnA6d" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">3BR 1.5BA</div>
+        </a>
+        <a href="https://my.matterport.com/show/?m=XRhcf3H9g8N" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">3BR Large</div>
+        </a>
+        <a href="https://my.matterport.com/show/?m=so65H6DWD61" target="_blank" rel="noopener" class="tour-link">
+          <div class="tour-link-label">360° Tour</div>
+          <div class="tour-link-type">3BR Townhouse</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <p class="section-label" style="color:var(--red-light);">Photo Gallery</p>
+  <h2 class="gallery-heading">See the Community</h2>
+  <div class="gallery-grid">
+    <div class="g-item wide tall"><img src="gallery-1.jpg" alt="Furnished living and dining room"></div>
+    <div class="g-item"><img src="gallery-2.jpg" alt="Furnished bedroom"></div>
+    <div class="g-item"><img src="gallery-3.jpg" alt="Modern kitchen with hardwood floors"></div>
+    <div class="g-item wide"><img src="gallery-4.jpg" alt="Kitchen with washer dryer"></div>
+    <div class="g-item"><img src="gallery-7.jpg" alt="Bedroom with carpet"></div>
+    <div class="g-item"><img src="gallery-8.jpg" alt="Bedroom with two windows"></div>
+    <div class="g-item wide"><img src="gallery-9.jpg" alt="Room with hardwood floors and ceiling fan"></div>
+    <div class="g-item"><img src="gallery-10.jpg" alt="Room with sliding glass door balcony"></div>
+    <div class="g-item"><img src="gallery-11.jpg" alt="Bathroom with dark cabinets"></div>
+    <div class="g-item wide"><img src="gallery-12.jpg" alt="Outdoor balcony community view"></div>
+    <div class="g-item"><img src="gallery-13.png" alt="Community balconies exterior"></div>
+    <div class="g-item"><img src="gallery-14.png" alt="Community exterior with bushes"></div>
+    <div class="g-item wide"><img src="gallery-15.png" alt="Aerial view of community"></div>
+    <div class="g-item"><img src="gallery-17.jpg" alt="Picnic tables with umbrella"></div>
+    <div class="g-item"><img src="gallery-18.jpg" alt="Pool picnic area"></div>
+  </div>
+</section>
+
+<!-- STB -->
+<div class="stb">
+  <div>
+    <div class="stb-headline">Short-term leases available &mdash; <em>6 and 9 month options.</em></div>
+    <div class="stb-sub">Flexible lease terms for those who need them. Call us for current pricing and availability.</div>
+  </div>
+  <a href="tel:+14432679291" class="btn-primary" style="white-space:nowrap;">(443) 267-9291</a>
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div>
+      <p class="section-label" style="color:var(--red-light);">Get in Touch</p>
+      <h2 class="section-heading" style="color:var(--white);">Schedule a Tour or Ask a Question</h2>
+      <div class="red-rule" style="background:var(--red-light);"></div>
+      <div style="margin-top:2rem;">
+        <div class="ci-row"><div class="ci-dot"></div><div><div class="ci-label">Address</div><div class="ci-val">6810 Lantern Hill Drive<br>Baltimore, MD 21207</div></div></div>
+        <div class="ci-row"><div class="ci-dot"></div><div><div class="ci-label">Phone</div><div class="ci-val"><a href="tel:+14432679291">(443) 267-9291</a></div></div></div>
+        <div class="ci-row"><div class="ci-dot"></div><div><div class="ci-label">Email</div><div class="ci-val"><a href="https://signatureprops.net/properties/the-hills-at-milford-mill-apartments/contact-us" target="_blank" rel="noopener">Contact Us Online &rarr;</a></div></div></div>
+        <div class="ci-row"><div class="ci-dot"></div><div><div class="ci-label">Directions</div><div class="ci-val"><a href="https://goo.gl/maps/h9utXn2i1Z43AbPn8" target="_blank" rel="noopener">Get Directions &rarr;</a></div></div></div>
+      </div>
+    </div>
+    <div>
+      <!-- KNOCK WIDGET: replace this form with your Knock embed snippet -->
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <input type="text" name="first_name" placeholder="First Name" required>
+        <input type="text" name="last_name" placeholder="Last Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="tel" name="phone" placeholder="Phone Number">
+        <input type="text" name="subject" placeholder="Subject">
+        <textarea name="message" placeholder="Your message..."></textarea>
+        <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#home" class="footer-logo">
+    <img src="logo.png" alt="The Hills at Milford Mill">
+  </a>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#amenities">Amenities</a></li>
+    <li><a href="#gallery">Photos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://signatureprops.net" target="_blank" rel="noopener">Signature Properties &nearr;</a></li>
+  </ul>
+  <div class="footer-copy">&copy; 2026 Signature Properties</div>
+</footer>
+
+<script>
+  const nav = document.getElementById('sitenav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60));
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = 'Sent \u2713';
+    btn.style.opacity = '0.7';
+    setTimeout(() => { btn.textContent = original; btn.style.opacity = ''; e.target.reset(); }, 3000);
+  }
+</script>
+</body>
+</html>
